@@ -1,26 +1,26 @@
 # 🧠 Brain Tumor Detection & Classification from MRI Scans
 
-An automated, deep learning-based diagnostic system for multi-class brain tumor classification using MRI scans. Built with **TensorFlow/Keras** using **EfficientNetB3** and Transfer Learning to assist clinical decision-making with confidence scoring.
+An automated, deep learning-based diagnostic system for multi-class brain tumor classification using MRI scans. Built with TensorFlow/Keras using EfficientNetB3 and Transfer Learning to assist clinical decision-making with confidence scoring.
 
 ---
 
 ## 📌 Project Overview
-* **Architecture:** Transfer Learning with pre-trained `EfficientNetB3` backbone
+* **Architecture:** Transfer Learning with pre-trained EfficientNetB3 backbone
 * **Task:** 4-Class Classification (Glioma, Meningioma, Pituitary, No Tumor)
 * **Dataset:** 7,023 MRI images sourced from Kaggle
-* **Test Accuracy:** **96.2%** (with early stopping at epoch 22)
+* **Test Accuracy:** 96.2% (with early stopping at epoch 22)
 
 ---
 
 ## 🏗️ Model Architecture & Pipeline
-1. **Preprocessing:** Resized images to 224x224 pixels, normalized using EfficientNet built-in preprocessing, and optimized data streaming via `tf.data.AUTOTUNE`.
-2. **Backbone:** Frozen `EfficientNetB3` pre-trained on ImageNet.
+1. **Preprocessing:** Resized images to 224x224 pixels, normalized using EfficientNet built-in preprocessing, and optimized data streaming via tf.data.AUTOTUNE.
+2. **Backbone:** Frozen EfficientNetB3 pre-trained on ImageNet.
 3. **Classification Head:**
    * GlobalAveragePooling2D
    * Dense (512 units, ReLU) + Dropout (30%)
    * Dense (256 units, ReLU) + Dropout (20%)
    * Dense (4 units, Softmax)
-4. **Training Strategy:** Adam Optimizer (lr=0.001), Sparse Categorical Crossentropy, `EarlyStopping` (patience=8), and dynamic learning rate decay (`ReduceLROnPlateau`).
+4. **Training Strategy:** Adam Optimizer (lr = 0.001), Sparse Categorical Crossentropy, EarlyStopping (patience=8), and dynamic learning rate decay (ReduceLROnPlateau).
 
 ---
 
